@@ -1,102 +1,65 @@
-# ماشین‌حساب حجم و بیت‌ریت ویدیو — Meroviee Video Bitrate & Size Calculator
+Video Bitrate & Size Calculator
+A free, 100% client-side tool for estimating video render/output size from duration, video bitrate, and audio bitrate. It also shows YouTube's recommended upload bitrate for a selected resolution and FPS, and can reverse-calculate the required video bitrate from a target file size.
 
-ابزار رایگان و کاملاً کلاینت‌ساید برای تخمین **حجم خروجی رندر** بر اساس مدت، بیت‌ریت ویدیو و صدا، نمایش **بیت‌ریت پیشنهادی یوتیوب** و محاسبه معکوس بیت‌ریت از روی حجم هدف. بدون آپلود فایل، بدون ثبت‌نام و بدون وابستگی خارجی.
+No uploads, no sign-up, and no external dependencies.
 
-A free, 100% client-side **video bitrate & file size calculator**: estimate render/upload size, see YouTube's recommended upload bitrate for a resolution and FPS, and reverse-calculate the video bitrate needed to hit a target file size. No uploads, no sign-up, no dependencies.
+Live demo: https://meroviee.ir/video-size-bitrate-calculator/
 
-**Live demo:** https://meroviee.ir/video-bitrate-size-calculator/
+Features
+Live calculation of video size, audio size, and total size (MB/GB)
+Duration input in HH:MM:SS or minutes + seconds
+Preset resolutions from 240p to 8K, plus custom width × height
+FPS presets from 23.976 to 120, plus custom FPS
+Video bitrate input in Kbps/Mbps with quick presets
+Audio bitrate presets (96–320 kbps), custom value, and mute option
+YouTube recommended bitrate for SDR/HDR with one-click apply
+Reverse calculator: target file size → required video bitrate
+Container overhead options (0%, 1%, 2%, or custom)
+Upload time estimate based on internet speed
+Copy result, copy shareable settings link (query params), and reset
+Persian/Arabic digit input support
+Full RTL layout, responsive design, and accessible UI (labels, aria-live, focus states)
+Query Parameters
+The tool reads and restores its state from the URL, for example:
 
----
-
-## ✨ امکانات / Features
-
-| فارسی | English |
-| --- | --- |
-| محاسبه زنده حجم ویدیو، حجم صدا و حجم کل (MB/GB) | Live video, audio and total size output (MB/GB) |
-| ورود مدت به دو حالت `HH:MM:SS` یا «دقیقه + ثانیه» | Duration input as `HH:MM:SS` or minutes + seconds |
-| رزولوشن‌های آماده 240p تا 8K + رزولوشن سفارشی | Preset resolutions 240p → 8K + custom width × height |
-| FPS از 23.976 تا 120 + سفارشی | FPS presets 23.976 → 120 + custom |
-| بیت‌ریت ویدیو با واحد Kbps/Mbps و پریست سریع | Video bitrate in Kbps/Mbps with quick presets |
-| بیت‌ریت صدا (96 تا 320 kbps)، سفارشی و حالت بدون صدا | Audio bitrate (96–320 kbps), custom and mute option |
-| پیشنهاد بیت‌ریت یوتیوب برای SDR/HDR + دکمه «اعمال» | YouTube SDR/HDR bitrate recommendation + one-click apply |
-| ماشین‌حساب معکوس: از حجم هدف به بیت‌ریت لازم | Reverse calculator: from target size to required bitrate |
-| Overhead کانتینر (0٪، 1٪، 2٪ یا سفارشی) | Container overhead (0%, 1%, 2% or custom) |
-| تخمین زمان آپلود بر اساس سرعت اینترنت | Upload time estimate from connection speed |
-| کپی نتیجه، کپی لینک اشتراک (query params)، ریست | Copy result, copy share link (query params), reset |
-| پشتیبانی از اعداد فارسی/عربی در ورودی‌ها | Persian/Arabic digit input support |
-| راست‌به‌چپ کامل، ریسپانسیو، دسترس‌پذیر | Full RTL, responsive, accessible (labels, aria-live, focus states) |
-
-### Query parameters
-
-The tool reads and restores its state from the URL, e.g.:
-
-```text
 ?dur=600&res=1920x1080&fps=30&vbr=8&abr=192&unit=mbps
-```
+Optional parameters: ovh (overhead %), hdr=1, target, tunit, upload.
 
-Optional parameters: `ovh` (overhead %), `hdr=1`, `target`, `tunit`, `upload`.
+Calculation Formula
+Units used: 1 MB = 1024 KB = 1024 × 1024 bytes (binary file units), bitrate in kbps, duration in seconds.
 
----
-
-## 🧮 فرمول محاسبه / Formula
-
-Units used: **1 MB = 1024 KB = 1024 × 1024 bytes** (binary file units), bitrate in kbps, duration in seconds.
-
-```text
 bytes = (kbps × 1000 ÷ 8) × seconds
 MB    = bytes ÷ (1024 × 1024)
 GB    = MB ÷ 1024
-```
-
-- **Total size** = video bytes + audio bytes, multiplied by `1 + overhead% / 100`
-- **Reverse calculator:**
-
-```text
+Total size = (video bytes + audio bytes) × 1 + overhead% / 100
+Reverse calculator:
 targetBytes      = targetMB × 1024 × 1024
 totalKbpsNeeded  = (targetBytes × 8 ÷ seconds) ÷ 1000
 videoKbpsNeeded  = (totalKbpsNeeded ÷ (1 + overhead% / 100)) − audioKbps
-```
-
-- **Upload time:**
-
-```text
+Upload time:
 uploadSeconds = (sizeMB × 1024 × 1024 × 8) ÷ (internetMbps × 1000000)
-```
+Default example: 10 minutes (600 s), 8 Mbps video + 192 kbps audio → 572.2 MB video + 13.7 MB audio = 585.9 MB (~0.57 GB).
 
-> **Default example:** 10 minutes (600 s), 8 Mbps video + 192 kbps audio → 572.2 MB video + 13.7 MB audio = **585.9 MB** (~0.57 GB).
+FPS note: File size depends on bitrate and duration, not directly on FPS. FPS is used to select the 30 fps or 60 fps row in YouTube's recommendation (23.976 / 24 / 25 / 29.97 → 30 fps row; > 30 → 60 fps row).
 
-> **FPS note:** file size depends on bitrate and duration, not on FPS directly. FPS only selects the 30 fps or 60 fps row in YouTube's recommendation (23.976 / 24 / 25 / 29.97 → 30 fps row; > 30 → 60 fps row).
+Getting Started
+No build step and no installation required.
 
----
-
-## 🚀 اجرا / Getting started
-
-No build step, no install.
-
-```bash
-# Option 1: just open the file
+# Option 1: Open the file directly
 open index.html
 
-# Option 2: local static server
+# Option 2: Run a local static server
 python3 -m http.server 8080
-# then visit http://localhost:8080
-```
+# Then visit http://localhost:8080
+To deploy on GitHub Pages, enable Pages for this folder/branch. index.html is the entry point.
 
-Deploy to **GitHub Pages** by enabling Pages for this folder/branch — `index.html` is the entry point.
-
----
-
-## 🛠 Tech stack
-
-- **HTML5** — semantic, RTL-first markup
-- **CSS3** — custom properties, grid/flexbox, responsive breakpoints, `prefers-reduced-motion`
-- **Vanilla JavaScript** — no framework, no jQuery, no build tools, no network requests
-- **JSON-LD** — FAQPage structured data
-- **Fonts** — `RaviFaNum` (Meroviee site) with fallbacks: `Vazirmatn`, `IRANSans`, `Tahoma`, `sans-serif`
-
-### Project structure
-
-```text
+Tech Stack
+HTML5 — semantic, RTL-first markup
+CSS3 — custom properties, Grid/Flexbox, responsive breakpoints, prefers-reduced-motion
+Vanilla JavaScript — no framework, no jQuery, no build tools, no network requests
+JSON-LD — FAQPage structured data
+Fonts — RaviFaNum (Meroviee) with fallbacks: Vazirmatn, IRANSans, Tahoma, sans-serif
+Project Structure
 video-size-bitrate-calculator/
 ├── index.html          # Standalone page (SEO/OG tags, JSON-LD)
 ├── styles.css          # Scoped styles (.vbits-*)
@@ -104,32 +67,20 @@ video-size-bitrate-calculator/
 ├── assets/             # Placeholder for screenshots / OG image
 ├── README.md
 └── LICENSE
-```
+The pure calculation core is also exported as a UMD-style module (MerovieeVideoBitrate) and can be imported with require() in Node for testing.
 
-The pure calculation core is also UMD-style exported (`MerovieeVideoBitrate`) and can be `require()`d in Node for tests.
+Screenshot
 
----
 
-## 📸 Screenshot
+Placeholder: add assets/screenshot.png (e.g., 1440×900) after the first release.
 
-![Video bitrate & size calculator screenshot](assets/screenshot.png)
+Related Meroviee Tools
+Video Bitrate & Size Calculator — Live page
+Frames to Timecode Calculator — Frame ↔ timecode ↔ seconds
+YouTube Thumbnail Preview & Safe-Zone Test — Thumbnail preview and safe-zone check
+SRT/VTT Subtitle Sync & Converter — Subtitle shift and format conversion
+Products: Master Edit Pack · Master YouTube Pack
+The WordPress-ready version (scoped mv-vbits-* classes, separate tool.html / tool.css / tool.js / faq-schema.jsonld, and a single-file embed.html) is available in the site/ folder of the parent project.
 
-> Placeholder: add `assets/screenshot.png` (e.g. 1440×900) after the first release.
-
----
-
-## 🔗 Meroviee tools & related pages
-
-- [ماشین‌حساب حجم و بیت‌ریت ویدیو](https://meroviee.ir/video-bitrate-size-calculator/) — live page
-- [تبدیل فریم به تایم‌کد](https://meroviee.ir/frames-to-timecode-calculator/) — frame ↔ timecode ↔ seconds
-- [پیش‌نمایش و بررسی تامنیل یوتیوب](https://meroviee.ir/thumbnail-preview/) — YouTube thumbnail safe-zone tester
-- [شیفت و تبدیل زیرنویس SRT/VTT](https://meroviee.ir/subtitle-sync-converter/) — subtitle sync & conversion
-- Products: [پک مستر ادیت](https://meroviee.ir/product/master-edit) · [پک مستر یوتیوب](https://meroviee.ir/product/master-youtube)
-
-The WordPress-ready version (scoped `mv-vbits-*` classes, separate `tool.html` / `tool.css` / `tool.js` / `faq-schema.jsonld` / single-file `embed.html`) lives in the `site/` folder of the parent project.
-
----
-
-## 📄 License
-
-[MIT](LICENSE) © 2026 Meroviee
+License
+MIT © 2026 Meroviee
