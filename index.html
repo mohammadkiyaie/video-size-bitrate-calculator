@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa-IR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ماشین‌حساب حجم و بیت‌ریت ویدیو | محاسبه حجم رندر و آپلود</title>
+  <meta name="description" content="محاسبه آنلاین حجم ویدیو بر اساس مدت، رزولوشن، FPS و بیت‌ریت.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b0e12">
+  <link rel="canonical" href="https://meroviee.ir/video-bitrate-size-calculator/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e12'/%3E%3Crect x='10' y='14' width='44' height='36' rx='7' fill='none' stroke='%23a855f7' stroke-width='4'/%3E%3Cpath d='M27 24v16l13-8z' fill='%23c084fc'/%3E%3C/svg%3E">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="مرووی">
+  <meta property="og:title" content="ماشین‌حساب حجم و بیت‌ریت ویدیو | محاسبه حجم رندر و آپلود">
+  <meta property="og:description" content="حجم خروجی رندر و بیت‌ریت پیشنهادی یوتیوب را بر اساس مدت، رزولوشن، FPS و بیت‌ریت حساب کنید.">
+  <meta property="og:url" content="https://meroviee.ir/video-bitrate-size-calculator/">
+  <!-- TODO: add a 1200×630 social preview image -->
+  <meta property="og:image" content="https://meroviee.ir/video-bitrate-size-calculator/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ماشین‌حساب حجم و بیت‌ریت ویدیو">
+  <meta name="twitter:description" content="محاسبه حجم ویدیو بر اساس مدت، بیت‌ریت و رزولوشن + پیشنهاد بیت‌ریت یوتیوب.">
+  <meta name="twitter:image" content="https://meroviee.ir/video-bitrate-size-calculator/assets/og-cover.png">
+
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://meroviee.ir/video-bitrate-size-calculator/#faq",
+  "url": "https://meroviee.ir/video-bitrate-size-calculator/",
+  "name": "سوال‌های متداول درباره محاسبه حجم و بیت‌ریت ویدیو",
+  "inLanguage": "fa-IR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "چگونه حجم ویدیو را قبل از رندر حساب کنیم؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "مدت ویدیو، بیت‌ریت ویدیو و بیت‌ریت صدایی را که در تنظیمات خروجی نرم‌افزار تدوین (پریمیر، داوینچی، کپ‌کات و…) انتخاب کرده‌اید وارد کنید. این ابزار حجم ویدیو، حجم صدا و حجم کل را بر اساس همان بیت‌ریت‌ها و مدت محاسبه می‌کند. اگر بیت‌ریت خروجی را نمی‌دانید، از جدول پیشنهادی یوتیوب در همین صفحه کمک بگیرید؛ رزولوشن و FPS را انتخاب کنید و با دکمه «اعمال بیت‌ریت پیشنهادی» عدد مناسب را در فرم بگذارید."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "فرمول محاسبه حجم ویدیو چیست؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "حجم (بایت) برابر است با (بیت‌ریت بر حسب kbps × 1000 ÷ 8) × مدت بر حسب ثانیه. سپس برای رسیدن به مگابایت، بایت را بر 1024 × 1024 تقسیم می‌کنیم و برای گیگابایت یک بار دیگر بر ۱۰۲۴. حجم صدا هم با بیت‌ریت صدا به همین شکل حساب و با حجم ویدیو جمع می‌شود. این ابزار از واحد باینری رایج فایل استفاده می‌کند: ۱ مگابایت = ۱۰۲۴ کیلوبایت."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "بیت‌ریت پیشنهادی یوتیوب چقدر است؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "برای 1080p با ۳۰fps حدود ۸ Mbps و با ۶۰fps حدود ۱۲ Mbps؛ برای 4K (2160p) با ۳۰fps حدود ۳۵ تا ۴۵ Mbps و با ۶۰fps حدود ۵۳ تا ۶۸ Mbps در حالت SDR. در حالت HDR این اعداد بیشتر می‌شوند (مثلاً 1080p 30fps حدود ۱۰ Mbps). جدول کامل همه رزولوشن‌ها در همین صفحه آمده است و ابزار بر اساس رزولوشن و FPS شما بازه دقیق را نشان می‌دهد."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "آیا FPS روی حجم فایل ویدیو تاثیر دارد؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "به‌طور مستقیم نه. حجم فایل از بیت‌ریت و مدت تعیین می‌شود و FPS در فرمول حجم جایی ندارد. اما به‌طور غیرمستقیم بله: ویدیوی ۶۰fps برای حفظ کیفیت به بیت‌ریت بالاتری نیاز دارد و یوتیوب هم برای ۶۰fps بیت‌ریت بیشتری پیشنهاد می‌دهد. فریم‌ریت‌های ۲۳٫۹۷۶، ۲۹٫۹۷ و ۵۹٫۹۴ هم فقط در گروه‌بندی پیشنهاد یوتیوب (ردیف ۳۰ یا ۶۰fps) استفاده می‌شوند و روی محاسبه حجم اثری ندارند."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "تفاوت Mbps و MB/s چیست؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbps یعنی مگابیت بر ثانیه و برای بیت‌ریت ویدیو و سرعت اینترنت به کار می‌رود. MB/s یعنی مگابایت بر ثانیه و برای سرعت انتقال فایل. هر بایت ۸ بیت است؛ پس ۱ MB/s تقریباً برابر ۸ Mbps است. مثلاً اتصال ۸۰ Mbps حدوداً ۱۰ MB/s سرعت دانلود یا آپلود می‌دهد. در این ابزار بیت‌ریت ویدیو بر حسب Mbps و حجم فایل بر حسب MB/GB نمایش داده می‌شود."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "برای آپلود یوتیوب چه بیت‌ریتی انتخاب کنم؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "از بازه پیشنهادی یوتیوب برای رزولوشن و FPS خودتان شروع کنید (برای 1080p 30fps حدود ۸ Mbps، برای 1080p 60fps حدود ۱۲ Mbps). اگر تصویر شما پرتحرک است (ورزشی، بازی، سفر) به سمت بالای بازه بروید و اگر ویدیو ساده است (اسلاید، صحبت مقابل دوربین) همان حداقل کافی است. بیت‌ریت بسیار بالاتر از پیشنهاد یوتیوب فقط زمان آپلود را زیاد می‌کند، چون یوتیوب دوباره آن را فشرده می‌کند."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "چرا حجم فایل نهایی با محاسبه کمی فرق دارد؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "چند دلیل دارد: انکودرهای VBR میانگین بیت‌ریت را حول عدد هدف نگه می‌دارند اما دقیقاً ثابت نیستند؛ هدر کانتینر و متادیتا (مووی‌اتم، ایندکس، فصل‌ها) چند درصد به حجم اضافه می‌کند؛ صدای AAC ممکن است کمی با بیت‌ریت اعلامی تفاوت داشته باشد؛ و بعضی نرم‌افزارها بیت‌ریت را بر حسب کیلوبیت بر ثانیه اما با پایه ۱۰۰۰ یا ۱۰۲۴ حساب می‌کنند. برای نزدیک‌تر شدن به حجم واقعی، Overhead کانتینر ۱ یا ۲ درصد را فعال کنید."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "آیا این ابزار فایل ویدیوی من را آپلود می‌کند؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "خیر. این ابزار هیچ فایل ویدیویی دریافت نمی‌کند و اصلاً ورودی آن فایل نیست؛ فقط چند عدد (مدت، بیت‌ریت، رزولوشن و FPS) را وارد می‌کنید. همه محاسبات با جاوااسکریپت داخل مرورگر شما انجام می‌شود، هیچ درخواستی به سرور ارسال نمی‌شود و هیچ داده‌ای ذخیره یا ردیابی نمی‌شود. حتی می‌توانید بعد از باز شدن صفحه اینترنت را قطع کنید و ابزار همچنان کار می‌کند."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<!--
+  Meroviee — Video Bitrate & Size Calculator (Vanilla HTML/CSS/JS)
+  Demo: https://meroviee.ir/video-bitrate-size-calculator/
+  All calculations run in the browser. No uploads, no network calls, no dependencies.
+-->
+<div class="vbits" id="vbits-app" dir="rtl" lang="fa">
+
+  <header class="vbits-hero">
+    <h1 class="vbits-hero__title">ماشین‌حساب حجم و بیت‌ریت ویدیو</h1>
+  </header>
+
+  <!-- ================= Tool ================= -->
+  <div class="vbits-card" id="vbits-tool">
+    <noscript>
+      <p class="vbits-noscript">برای استفاده از این ابزار، جاوااسکریپت مرورگر باید فعال باشد.</p>
+    </noscript>
+
+    <header class="vbits-tool__headbar">
+      <div class="vbits-tool__brand">
+        <span class="vbits-tool__icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9.5v5l4.2-2.5z"/><path d="M7 8h.01M7 16h.01"/></svg>
+        </span>
+        <div>
+          <h2 class="vbits-tool__title">ماشین‌حساب حجم و بیت‌ریت ویدیو</h2>
+        </div>
+      </div>
+      <div class="vbits-tool__actions">
+        <button type="button" class="vbits-btn vbits-btn--ghost" data-vbits="reset">ریست</button>
+      </div>
+    </header>
+
+    <hr class="vbits-rule">
+
+    <!-- Errors / validation -->
+    <div class="vbits-alert vbits-alert--error" data-vbits="errors" role="alert" aria-live="assertive" hidden></div>
+
+    <!-- ============ Shared inputs ============ -->
+    <div class="vbits-grid" aria-label="تنظیمات مشترک ویدیو">
+
+      <!-- Duration -->
+      <div class="vbits-field vbits-field--full">
+        <div class="vbits-field__head">
+          <label class="vbits-label" for="vbits-hours">مدت زمان ویدیو</label>
+          <div class="vbits-seg" role="group" aria-label="نحوه ورود مدت زمان">
+            <button type="button" class="vbits-tab" data-vbits="time-mode" data-mode="hms" aria-pressed="true">HH:MM:SS</button>
+            <button type="button" class="vbits-tab" data-vbits="time-mode" data-mode="ms" aria-pressed="false">دقیقه + ثانیه</button>
+          </div>
+        </div>
+
+        <div class="vbits-timefields" data-vbits="hms-fields">
+          <label class="vbits-timefield">
+            <span>ساعت (HH)</span>
+            <input class="vbits-input" id="vbits-hours" data-vbits="hours" type="text" inputmode="numeric" autocomplete="off" dir="ltr" value="0" aria-label="ساعت">
+          </label>
+          <label class="vbits-timefield">
+            <span>دقیقه (MM)</span>
+            <input class="vbits-input" id="vbits-minutes" data-vbits="minutes" type="text" inputmode="numeric" autocomplete="off" dir="ltr" value="10" aria-label="دقیقه">
+          </label>
+          <label class="vbits-timefield">
+            <span>ثانیه (SS)</span>
+            <input class="vbits-input" id="vbits-seconds" data-vbits="seconds" type="text" inputmode="numeric" autocomplete="off" dir="ltr" value="0" aria-label="ثانیه">
+          </label>
+        </div>
+
+        <div class="vbits-timefields vbits-timefields--two" data-vbits="ms-fields" hidden>
+          <label class="vbits-timefield">
+            <span>دقیقه</span>
+            <input class="vbits-input" id="vbits-minutes2" data-vbits="minutes2" type="text" inputmode="numeric" autocomplete="off" dir="ltr" value="10" aria-label="دقیقه">
+          </label>
+          <label class="vbits-timefield">
+            <span>ثانیه</span>
+            <input class="vbits-input" id="vbits-seconds2" data-vbits="seconds2" type="text" inputmode="numeric" autocomplete="off" dir="ltr" value="0" aria-label="ثانیه">
+          </label>
+        </div>
+      </div>
+
+      <!-- Resolution -->
+      <div class="vbits-field">
+        <label class="vbits-label" for="vbits-resolution">رزولوشن (Resolution)</label>
+        <select class="vbits-select" id="vbits-resolution" data-vbits="resolution">
+          <option value="426x240">426×240 — 240p</option>
+          <option value="640x360">640×360 — 360p</option>
+          <option value="854x480">854×480 — 480p</option>
+          <option value="1280x720">1280×720 — 720p</option>
+          <option value="1920x1080" selected>1920×1080 — 1080p</option>
+          <option value="2560x1440">2560×1440 — 1440p (2K)</option>
+          <option value="3840x2160">3840×2160 — 2160p (4K)</option>
+          <option value="7680x4320">7680×4320 — 4320p (8K)</option>
+          <option value="custom">سفارشی (عرض × ارتفاع)…</option>
+        </select>
+        <div class="vbits-field__row" data-vbits="custom-res" hidden>
+          <input class="vbits-input vbits-input--ltr" data-vbits="custom-w" type="text" inputmode="numeric" autocomplete="off" placeholder="عرض، مثلاً 1080" aria-label="عرض سفارشی (پیکسل)">
+          <input class="vbits-input vbits-input--ltr" data-vbits="custom-h" type="text" inputmode="numeric" autocomplete="off" placeholder="ارتفاع، مثلاً 1920" aria-label="ارتفاع سفارشی (پیکسل)">
+        </div>
+      </div>
+
+      <!-- FPS -->
+      <div class="vbits-field">
+        <label class="vbits-label" for="vbits-fps">نرخ فریم (FPS)</label>
+        <select class="vbits-select" id="vbits-fps" data-vbits="fps">
+          <option value="23.976">23.976 fps</option>
+          <option value="24">24 fps</option>
+          <option value="25">25 fps</option>
+          <option value="29.97">29.97 fps</option>
+          <option value="30" selected>30 fps</option>
+          <option value="48">48 fps</option>
+          <option value="50">50 fps</option>
+          <option value="59.94">59.94 fps</option>
+          <option value="60">60 fps</option>
+          <option value="120">120 fps</option>
+          <option value="custom">سفارشی…</option>
+        </select>
+        <div class="vbits-field__row" data-vbits="custom-fps-wrap" hidden>
+          <input class="vbits-input vbits-input--ltr" data-vbits="custom-fps" type="text" inputmode="decimal" autocomplete="off" placeholder="مثلاً 31.5" aria-label="نرخ فریم سفارشی">
+        </div>
+      </div>
+
+      <!-- Audio bitrate -->
+      <div class="vbits-field">
+        <div class="vbits-field__head">
+          <label class="vbits-label" for="vbits-audio">بیت‌ریت صدا</label>
+          <label class="vbits-check" for="vbits-audio-enabled">
+            <input type="checkbox" id="vbits-audio-enabled" data-vbits="audio-enabled" checked>
+            <span>دارای صدا</span>
+          </label>
+        </div>
+        <select class="vbits-select" id="vbits-audio" data-vbits="audio-bitrate">
+          <option value="96">96 kbps</option>
+          <option value="128">128 kbps</option>
+          <option value="160">160 kbps</option>
+          <option value="192" selected>192 kbps</option>
+          <option value="256">256 kbps</option>
+          <option value="320">320 kbps</option>
+          <option value="custom">سفارشی…</option>
+        </select>
+        <div class="vbits-field__row" data-vbits="custom-audio-wrap" hidden>
+          <input class="vbits-input vbits-input--ltr" data-vbits="custom-audio" type="text" inputmode="numeric" autocomplete="off" placeholder="kbps، مثلاً 224" aria-label="بیت‌ریت صدای سفارشی (kbps)">
+        </div>
+      </div>
+
+      <!-- Target mode + Overhead -->
+      <div class="vbits-field">
+        <label class="vbits-label" for="vbits-target-mode">نوع خروجی (برای پیشنهاد یوتیوب)</label>
+        <select class="vbits-select" id="vbits-target-mode" data-vbits="target-mode">
+          <option value="SDR" selected>یوتیوب SDR (استاندارد)</option>
+          <option value="HDR">یوتیوب HDR</option>
+        </select>
+      </div>
+
+      <div class="vbits-field">
+        <label class="vbits-label" for="vbits-overhead">Overhead کانتینر (اختیاری)</label>
+        <select class="vbits-select" id="vbits-overhead" data-vbits="overhead">
+          <option value="0" selected>۰٪ — پیش‌فرض (بدون هدر)</option>
+          <option value="1">۱٪ — تقریب معمول MP4/MOV</option>
+          <option value="2">۲٪ — محافظه‌کارانه</option>
+          <option value="custom">سفارشی…</option>
+        </select>
+        <div class="vbits-field__row" data-vbits="custom-overhead-wrap" hidden>
+          <input class="vbits-input vbits-input--ltr" data-vbits="custom-overhead" type="text" inputmode="decimal" autocomplete="off" placeholder="درصد، مثلاً 3" aria-label="درصد سفارشی Overhead">
+        </div>
+      </div>
+    </div>
+
+    <hr class="vbits-rule">
+
+    <!-- ============ Mode tabs ============ -->
+    <div class="vbits-tabs" role="tablist" aria-label="حالت محاسبه">
+      <button type="button" class="vbits-tab" id="vbits-tab-forward" role="tab" aria-selected="true" aria-controls="vbits-panel-forward" data-vbits="tab-forward">۱) از بیت‌ریت، حجم را حساب کن</button>
+      <button type="button" class="vbits-tab" id="vbits-tab-reverse" role="tab" aria-selected="false" aria-controls="vbits-panel-reverse" tabindex="-1" data-vbits="tab-reverse">۲) از حجم هدف، بیت‌ریت را حساب کن</button>
+    </div>
+
+    <!-- ============ Forward panel ============ -->
+    <div id="vbits-panel-forward" role="tabpanel" aria-labelledby="vbits-tab-forward" data-vbits="panel-forward">
+      <div class="vbits-field" style="margin-block-end:12px">
+        <div class="vbits-field__head">
+          <label class="vbits-label" for="vbits-video">بیت‌ریت ویدیو</label>
+        </div>
+        <div class="vbits-field__row">
+          <input class="vbits-input vbits-input--ltr" id="vbits-video" data-vbits="video-bitrate" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="8" placeholder="مثلاً 8">
+          <select class="vbits-select vbits-unit" data-vbits="video-unit" aria-label="واحد بیت‌ریت ویدیو">
+            <option value="mbps" selected>Mbps</option>
+            <option value="kbps">Kbps</option>
+          </select>
+        </div>
+        <div class="vbits-presets" role="group" aria-label="بیت‌ریت‌های سریع">
+          <button type="button" class="vbits-preset" data-vbits="video-preset" data-value="1">۱ Mbps</button>
+          <button type="button" class="vbits-preset" data-vbits="video-preset" data-value="2.5">۲.۵</button>
+          <button type="button" class="vbits-preset" data-vbits="video-preset" data-value="5">۵</button>
+          <button type="button" class="vbits-preset" data-vbits="video-preset" data-value="8" aria-pressed="true">۸</button>
+          <button type="button" class="vbits-preset" data-vbits="video-preset" data-value="12">۱۲</button>
+          <button type="button" class="vbits-preset" data-vbits="video-preset" data-value="16">۱۶</button>
+          <button type="button" class="vbits-preset" data-vbits="video-preset" data-value="20">۲۰</button>
+          <button type="button" class="vbits-preset" data-vbits="video-preset" data-value="35">۳۵</button>
+          <button type="button" class="vbits-preset" data-vbits="video-preset" data-value="45">۴۵</button>
+          <button type="button" class="vbits-preset" data-vbits="video-preset" data-value="68">۶۸</button>
+          <button type="button" class="vbits-preset" data-vbits="yt-apply">پیشنهاد یوتیوب برای این رزولوشن/FPS</button>
+        </div>
+      </div>
+
+      <div class="vbits-layout">
+        <!-- Result -->
+        <aside class="vbits-result" aria-label="نتیجه محاسبه" aria-live="polite">
+          <div class="vbits-result__head">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-4-7 4z"/><path d="M9 8h6M9 12h4"/></svg>
+              نتیجه
+            </h3>
+            <button type="button" class="vbits-btn vbits-btn--accent vbits-btn--sm" data-vbits="copy-result">کپی نتیجه</button>
+          </div>
+
+          <dl class="vbits-result__big">
+            <dt>حجم کل تقریبی فایل</dt>
+            <dd data-vbits="out-total">۵۸۵٫۹ MB</dd>
+            <small data-vbits="out-total-sub">≈ ۰٫۵۷ GB</small>
+          </dl>
+
+          <dl class="vbits-result__list">
+            <div><dt>حجم ویدیو</dt><dd data-vbits="out-video">۵۷۲٫۲ <span>MB</span></dd></div>
+            <div><dt>حجم صدا</dt><dd data-vbits="out-audio">۱۳٫۷ <span>MB</span></dd></div>
+            <div><dt>Overhead کانتینر</dt><dd data-vbits="out-overhead">۰ <span>MB</span></dd></div>
+            <div><dt>بیت‌ریت کل (ویدیو + صدا)</dt><dd data-vbits="out-total-kbps">۸٫۱۹۲ <span>Mbps</span></dd></div>
+          </dl>
+
+          <div class="vbits-result__formula" data-vbits="out-formula" aria-label="فرمول محاسبه"></div>
+          <p class="vbits-result__note">محاسبه با <code dir="ltr">1 MB = 1024 KB</code> (واحد باینری رایج فایل). حجم واقعی ممکن است چند درصد کمتر یا بیشتر شود.</p>
+        </aside>
+
+        <!-- Side stack: YouTube + upload -->
+        <div class="vbits-stack">
+          <!-- YouTube suggestion -->
+          <section class="vbits-yt" aria-labelledby="vbits-h-yt">
+            <div class="vbits-yt__head">
+              <h3 id="vbits-h-yt">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8zM10 15.2V8.8l5.2 3.2z"/></svg>
+                پیشنهاد بیت‌ریت یوتیوب
+              </h3>
+            </div>
+            <p class="vbits-yt__range" data-vbits="yt-range">پیشنهادی یوتیوب: <b>۸ تا ۸ Mbps</b> (ویدیو) + صدای <b>۱۲۸ تا 320 kbps</b></p>
+            <p class="vbits-yt__meta" data-vbits="yt-meta">بر اساس SDR · ردیف 30 fps · رزولوشن 1080p · FPS فعلی: ۳۰</p>
+            <div class="vbits-yt__actions">
+              <button type="button" class="vbits-btn vbits-btn--accent vbits-btn--sm" data-vbits="yt-apply">اعمال بیت‌ریت پیشنهادی</button>
+            </div>
+            <p class="vbits-yt__note" data-vbits="yt-note">اعداد پیشنهادی یوتیوب هستند؛ بسته به کدک (H.264/VP9/AV1) و میزان حرکت تصویر ممکن است کمتر/بیشتر نیاز باشد.</p>
+          </section>
+
+          <!-- Upload estimate -->
+          <section class="vbits-panel" aria-labelledby="vbits-h-upload">
+            <div class="vbits-panel__head">
+              <h3 id="vbits-h-upload">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                تخمین زمان آپلود
+              </h3>
+            </div>
+            <div class="vbits-panel__grid">
+              <div class="vbits-field">
+                <label class="vbits-label" for="vbits-upload-speed">سرعت آپلود اینترنت (Mbps)</label>
+                <input class="vbits-input vbits-input--ltr" id="vbits-upload-speed" data-vbits="upload-speed" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="50" placeholder="مثلاً 50">
+              </div>
+            </div>
+            <div class="vbits-presets" role="group" aria-label="سرعت‌های سریع آپلود">
+              <button type="button" class="vbits-preset" data-vbits="upload-preset" data-value="10">۱۰ Mbps</button>
+              <button type="button" class="vbits-preset" data-vbits="upload-preset" data-value="20">۲۰</button>
+              <button type="button" class="vbits-preset" data-vbits="upload-preset" data-value="50" aria-pressed="true">۵۰</button>
+              <button type="button" class="vbits-preset" data-vbits="upload-preset" data-value="100">۱۰۰</button>
+              <button type="button" class="vbits-preset" data-vbits="upload-preset" data-value="200">۲۰۰</button>
+            </div>
+            <div class="vbits-upload-out" data-vbits="upload-out" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ Reverse panel ============ -->
+    <div id="vbits-panel-reverse" role="tabpanel" aria-labelledby="vbits-tab-reverse" data-vbits="panel-reverse" hidden>
+      <div class="vbits-panel">
+        <div class="vbits-panel__head">
+          <h3>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6"/><path d="M17 14l3 3-3 3"/></svg>
+            از حجم هدف، بیت‌ریت ویدیو را حساب کن
+          </h3>
+        </div>
+        <div class="vbits-panel__grid">
+          <div class="vbits-field">
+            <label class="vbits-label" for="vbits-target-size">حجم هدف فایل</label>
+            <div class="vbits-field__row">
+              <input class="vbits-input vbits-input--ltr" id="vbits-target-size" data-vbits="target-size" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="600" placeholder="مثلاً 600">
+              <select class="vbits-select vbits-unit" id="vbits-target-unit" data-vbits="target-unit" aria-label="واحد حجم هدف">
+                <option value="MB" selected>MB</option>
+                <option value="GB">GB</option>
+              </select>
+            </div>
+          </div>
+          <div class="vbits-field">
+            <span class="vbits-label">مدت زمان فعلی</span>
+          </div>
+        </div>
+
+        <div class="vbits-reverse-out" data-vbits="reverse-out" aria-live="polite">
+          <p class="vbits-reverse-out__label">بیت‌ریت ویدیوی لازم</p>
+          <p class="vbits-reverse-out__value" data-vbits="reverse-value">—</p>
+          <p class="vbits-reverse-out__sub" data-vbits="reverse-sub"></p>
+        </div>
+        <div class="vbits-alert" data-vbits="reverse-judge" aria-live="polite" hidden></div>
+      </div>
+    </div>
+
+    <footer class="vbits-foot">
+      <span class="vbits-foot__status" data-vbits="status" role="status" dir="auto"></span>
+      <div class="vbits-foot__buttons">
+        <button type="button" class="vbits-btn" data-vbits="copy-link">کپی لینک اشتراک تنظیمات</button>
+        <button type="button" class="vbits-btn" data-vbits="reset">بازنشانی</button>
+      </div>
+    </footer>
+
+    <div class="vbits-toast" data-vbits="toast" role="status" aria-live="polite"></div>
+  </div>
+
+
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
